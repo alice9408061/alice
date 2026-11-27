@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>喵星占卜所 Cat Tarot</title><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#f6efe0;--m:#a99cc4;--n:#12142b;--g:#e0c78a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{font-family:"Noto Serif TC","Songti TC",serif;color:var(--c);background:radial-gradient(ellipse at 50% 0,#2a2650,var(--n) 60%,#0a0b1c);min-height:100vh;background-attachment:fixed;transition:background 1s}
+body.night{background:radial-gradient(ellipse at 50% 0,#17163a,#070817 70%)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s infinite ease-in-out}
+.du{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--g);opacity:.4;filter:blur(1px);animation:fl 14s infinite linear}
+@keyframes tw{50%{opacity:.1;transform:scale(.5)}}@keyframes fl{to{transform:translateY(-110vh) translateX(30px)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 16px 110px}
+.pg{display:none;text-align:center}.pg.on{display:block;animation:fi .7s}@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+h1{font-size:30px;margin:6px 0 4px;color:var(--g);letter-spacing:2px;text-shadow:0 0 14px #e0c78a55}h2{color:var(--g);margin:8px 0}
+.sub{color:var(--m);font-size:14px;margin:0 0 10px;line-height:1.6}
+.btn{font:inherit;color:#2a2040;background:linear-gradient(135deg,#f3e3b0,#d1b36b);border:0;border-radius:30px;padding:12px 28px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 0 18px #e0c78a66;margin:6px}
+.btn.o{background:none;color:var(--g);border:1px solid var(--g);box-shadow:none}
+.box{border:1px solid #e0c78a88;border-radius:14px;padding:12px 14px;background:#ffffff0d;margin:10px 0;text-align:left;font-size:14px;line-height:1.7}
+#bc{width:260px;cursor:pointer;display:block;margin:0 auto}
+.eye{transform-box:fill-box;transform-origin:center}.blink .eye{animation:bk .5s}@keyframes bk{50%{transform:scaleY(.08)}}
+#tail{transform-box:fill-box;transform-origin:0 100%}.wag #tail{animation:wg .5s 4}@keyframes wg{50%{transform:rotate(25deg)}}
+.bub{min-height:24px;color:var(--g);font-size:14px}
+.tc{width:100%;display:block;border-radius:10px;box-shadow:0 0 22px #e0c78a44}
+.deck{display:flex;gap:8px;justify-content:center;margin:26px 0;min-height:150px}
+.bk{width:calc((100% - 32px)/5);max-width:112px;aspect-ratio:200/290;perspective:800px;cursor:pointer}
+.in{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.1s}
+.f{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;overflow:hidden}.fr{transform:rotateY(180deg)}.flip .in{transform:rotateY(180deg)}
+.b{background:radial-gradient(circle,#4a3f7a,#1d1a3e);border:2px solid var(--g);display:grid;place-items:center;font-size:26px;color:var(--g)}
+.shuf .bk{animation:sh .45s infinite alternate}.shuf .bk:nth-child(odd){animation-direction:alternate-reverse}
+@keyframes sh{from{transform:translateX(35px) rotate(-8deg)}to{transform:translateX(-35px) rotate(8deg)}}
+.deck:not(.shuf) .bk{transition:.4s}.deck:not(.shuf) .bk:hover{transform:translateY(-10px)}
+#ov{position:fixed;inset:0;background:#05061ccc;z-index:20;display:none;place-items:center}#ov.on{display:grid}#ov .bk{width:210px;max-width:none}
+.sp{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:sp 1.6s forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y));opacity:0}}
+.chips span{display:inline-block;border:1px solid var(--m);border-radius:20px;padding:2px 12px;margin:3px;font-size:13px;color:var(--m)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #ffffff22}.row:last-child{border:0}.row b{color:var(--g);white-space:nowrap}
+.sg{color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:4px;background:#0b0c22ee;border-top:1px solid #e0c78a55;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{font:inherit;flex:1;max-width:120px;background:none;border:0;color:var(--m);font-size:12px;padding:4px}nav button.on{color:var(--g)}nav i{display:block;font-style:normal;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid>div{cursor:pointer;position:relative}
+.lk svg{filter:brightness(0) opacity(.35)}.lk::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--g)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:13px}.cal div{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:#ffffff0a;cursor:pointer;position:relative}
+.cal .h{background:none;aspect-ratio:auto;color:var(--m);cursor:default}.cal .tdy{outline:1px solid var(--g)}.cal .sel{background:#e0c78a33}.cal small{position:absolute;top:1px;left:3px;font-size:9px;opacity:.6}
+.mood button{font-size:26px;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer}.mood button.on{border-color:var(--g)}
+textarea{width:100%;min-height:80px;border-radius:10px;background:#ffffff12;color:var(--c);border:1px solid var(--m);padding:8px;font:inherit}
+#md{position:fixed;inset:0;background:#05061ce6;z-index:30;display:none;overflow:auto;padding:20px}#md.on{display:block}#md>div{max-width:380px;margin:0 auto;text-align:center}
+#snd{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:11;background:#0b0c22cc;border:1px solid var(--g);border-radius:20px;color:var(--g);padding:4px 10px;font-size:15px}
+footer{font-size:11px;color:#a99cc4aa;margin-top:30px;text-align:center}
+</style></head><body><div id="sky"></div><button id="snd" aria-label="音效開關">🔇</button>
+<main>
+<section id="home" class="pg on"><div id="hol" class="sub"></div><h1>喵星占卜所 Cat Tarot</h1><p class="sub">每一天，都有一隻貓咪帶著宇宙的訊息來找你。</p>
+<div id="dt" class="sg"></div><div id="gr" class="sub"></div>
+<svg id="bc" viewBox="0 0 200 230" aria-label="占卜黑貓"><defs><radialGradient id="bl"><stop stop-color="#fff8ff"/><stop offset=".45" stop-color="#b9a7e7"/><stop offset="1" stop-color="#514478"/></radialGradient></defs><circle cx="100" cy="113" r="83" fill="#b6a0db" opacity=".09"/><circle cx="100" cy="113" r="79" fill="none" stroke="#e0c78a" stroke-width=".6" stroke-dasharray="2 5"/><g id="homecat" transform="translate(0 -39)"></g><circle cx="100" cy="180" r="30" fill="url(#bl)" stroke="#e0c78a" stroke-width="1.5"/><path d="M80 173Q84 158 97 158" stroke="white" opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 163v22m-11-11h22" stroke="#fff4d6" opacity=".8"/><path d="M76 211h48l-5-8H81Z" fill="#c5a86c"/><text x="25" y="42" fill="#e0c78a" font-size="17">✦</text><text x="165" y="66" fill="#e0c78a" font-size="13">✧</text></svg>
+<div id="bub" class="bub">（點點黑貓看看）</div>
+<div class="box" id="mn"></div><button class="btn" id="go">開啟今日占卜</button></section>
+<section id="draw" class="pg"><h2>星空占卜</h2><p class="sub" id="dtxt">閉上眼睛，感受此刻的自己，憑直覺選擇一張貓咪塔羅牌。</p><div class="deck" id="deck"></div></section>
+<section id="res" class="pg"></section>
+<section id="col" class="pg"><h2>我的貓咪圖鑑</h2><div id="prog" class="sub"></div><div class="grid" id="cg"></div></section>
+<section id="jr" class="pg"><h2>占卜日記</h2><div id="stk" class="sub"></div><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn o" id="pm">‹</button><b id="ml"></b><button class="btn o" id="nm">›</button></div><div class="cal" id="cal"></div><div id="dp"></div></section>
+<footer>本網站僅供娛樂與自我探索，不代表對未來的確定預測。</footer></main>
+<div id="ov"></div><div id="md"></div>
+<nav><button data-p="home" class="on"><i>🔮</i>首頁</button><button data-p="res"><i>🃏</i>今日牌</button><button data-p="col"><i>📖</i>圖鑑</button><button data-p="jr"><i>🗓️</i>日記</button></nav>
+<script>
+const $=s=>document.querySelector(s),G="#e0c78a",N=22;
+const S=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const pd=n=>String(n).padStart(2,"0"),dk=(d=new Date())=>d.getFullYear()+"-"+pd(d.getMonth()+1)+"-"+pd(d.getDate());
+let COL=S("ct_c",{}),J=S("ct_j",{}),T=S("ct_t",null),snd=false,ym=new Date();
+const RM="0 I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI ★".split(" ");
+// 名稱|貓咪|毛色|花紋|關鍵字|正位|逆位|幸運色|幸運小物|適合|留意
+const C=[
+["愚者","背著小包袱踏上旅途的橘貓","#e8964a","","新開始・自由・冒險","帶著好奇心出發吧，今天一小步，就會通往意想不到的風景。","別因怕出錯而原地打轉，備好小包袱再輕輕上路就好。","天空藍","小筆記本","嘗試一件沒做過的小事","臨時衝動的大決定"],
+["魔術師","操控星辰與水晶的黑貓","#25213a","","創造・行動・資源","你手上已有需要的一切，把想法付諸行動就會生效。","能量有點分散，先專注一件事，魔法才會凝聚。","午夜藍","水晶小物","把點子寫下來並開始做","同時答應太多事"],
+["女祭司","坐在月光下閱讀古書的白貓","#f4f1ea","","直覺・靜謐・內在智慧","安靜下來聽聽內心的聲音，答案早已悄悄浮現。","別忽略直覺，也別過度猜測，先讓思緒沉澱再行動。","月光白","書籤","獨處十分鐘靜心","過度分析他人想法"],
+["皇后","躺在繁花與絲絨之中的布偶貓","#eadfd4","m#a08f86","豐盛・溫柔・滋養","好好寵愛自己，你的溫柔正在讓周圍的一切開花。","別為照顧別人而忘了自己，今天先給自己一杯熱飲。","玫瑰粉","鮮花或香氛","買束花或做頓好吃的","過度付出而疲憊"],
+["皇帝","端坐王座、威嚴溫和的虎斑貓","#c7a06a","s#8a6a40","秩序・責任・穩定","建立規則與計畫，你的穩健會讓大家感到安心。","太想掌控一切會累，放鬆一點，允許計畫有彈性。","深紅","行事曆","列出今日三件要事","固執己見"],
+["教皇","戴著小禮帽的灰白貓長老","#d6d2dc","","傳承・學習・信念","向有經驗的人請益，傳統與智慧會為你指路。","不必被「應該」綁住，找出屬於自己的做法。","紫羅蘭","舊書","向前輩請教","盲目照搬他人做法"],
+["戀人","依偎在星空下的粉白貓","#f0dcd8","","選擇・連結・真心","跟著真心做選擇，誠實的連結讓今天特別溫暖。","心裡有些猶豫，先釐清自己要什麼，再去回應別人。","珊瑚粉","成對的小物","真誠說出感謝","口是心非"],
+["戰車","駕著星辰小車的藍灰貓","#6f7fa6","","決心・前進・勝利","方向清楚時全力向前，意志會帶你抵達目的地。","步調有些混亂，先停下檢查方向，再踩油門。","寶藍","小徽章","設定明確目標並出發","硬撐不休息"],
+["力量","輕撫花環獅鬃的金黃貓","#f0c070","","勇氣・溫柔・耐心","真正的力量是溫柔的堅持，你比想像中更強大。","自信有些動搖，先肯定自己做過的努力。","琥珀金","護身符","深呼吸再回應","用力過猛"],
+["隱者","提著小燈籠獨自行走的灰貓","#8e8c9a","","獨處・探索・指引","給自己一段安靜時光，小小燈籠足以照亮前路。","別把自己關太久，向信任的人透露一點心事吧。","灰藍","小夜燈","散步或整理房間","過度封閉自己"],
+["命運之輪","追逐星辰轉盤的三花貓","#f4f1ea","s#e8964a","轉機・循環・好運","風向正在轉變，順著流動前進，好運就在轉角。","低潮只是轉盤的一格，保持耐心就會再轉動。","橘紅","硬幣","把握突然出現的機會","抗拒改變"],
+["正義","端著小天秤的藍灰貓","#b9b4c8","","公平・因果・平衡","誠實與公平會帶來好結果，適合做出清楚的判斷。","別急著評斷，也別逃避責任，先蒐集完整資訊。","銀白","天秤吊飾","客觀列出利弊","偏心與逃避"],
+["倒吊人","倒掛在月桂樹枝上的棕貓","#d9a066","","換位・等待・新視角","換個角度看事情，暫停一下反而會有新發現。","不必再苦撐不變的局面，願意放下才能前進。","青綠","小鬧鐘","換條路回家","白白消耗自己"],
+["死神","象徵告別與重生的神秘黑貓","#17141f","","告別・轉化・重生","結束是為了新生，放下舊的，好事才有位置。","對舊事物不捨很正常，慢慢來，改變正在醞釀。","墨黑","乾燥花","清理不用的東西","緊抓著過去"],
+["節制","在兩只杯間傾倒星河的米色貓","#e6d4b8","","調和・節奏・療癒","取得平衡，慢慢來比較快，適合溫柔的調整。","生活有些失衡，先從睡眠與飲食開始校準。","淺藍","保溫杯","喝杯溫水放鬆","過量或極端"],
+["惡魔","戴著小惡魔角的紫黑貓","#3a2a3f","","誘惑・執著・慾望","正視自己的小小執念，看清之後你就自由了。","枷鎖其實很鬆，今天正是鬆開壞習慣的好時機。","酒紅","鑰匙圈","為壞習慣設個小界線","沉迷與賴床"],
+["高塔","站在閃電高塔旁的紫灰貓","#9a8fb0","","突變・覺醒・重建","意外的變化推倒舊框架，也留下重建的空地。","最糟的震盪已過，慢慢收拾，你會更穩固。","閃電黃","手電筒","保持彈性應變","逞強硬撐"],
+["星星","坐在銀河湖畔的銀漸層貓","#c9ccd6","","希望・療癒・靈感","星光為你指路，保持信心，願望正在靠近。","感覺有點失落，但希望並未熄滅，先照顧心情。","銀色","星星飾品","許下一個小願望","自我懷疑"],
+["月亮","穿梭於夢境與森林的暹羅貓","#efe3cf","m#4a3a30","夢境・不安・潛意識","情緒像潮汐，容易多想；相信直覺，也別被幻影嚇到。","迷霧漸漸散去，真相與平靜正在靠近。","薰衣草紫","小夜燈","記錄今晚的夢","深夜胡思亂想"],
+["太陽","在向日葵花園曬太陽的橘貓","#f2a63a","","快樂・成功・活力","陽光滿滿的一天，坦率發光，好事自然靠近。","熱情暫時疲乏，曬曬太陽，補充元氣再出發。","太陽黃","向日葵","出門曬曬太陽","過度勞累"],
+["審判","吹響星辰號角的白貓","#e3d9ef","","覺醒・召喚・重生","過去的努力得到回應，勇敢回應內心的召喚吧。","別苛責過去的自己，原諒之後才能輕盈前行。","晨曦金","小鈴鐺","回顧並感謝自己","自責"],
+["世界","環繞宇宙星辰的長毛白貓","#fbf8f2","","圓滿・完成・旅程","一段旅程圓滿完成，你值得好好慶祝與收穫。","只差最後一哩，把收尾做好，圓滿就在眼前。","香檳金","地球儀","為完成的事慶祝","草率收尾"],
+["銀河守護貓","集齊 22 張牌的傳說守護者","#dfe6f7","","",,,"","","",""]];
+const A=[
+`<path d="M140 150L168 100" stroke="#a87b4f" stroke-width="4"/><rect x="156" y="80" width="28" height="22" rx="6" fill="#c0504d"/>`,
+`<path d="M138 205L170 125" stroke="${G}" stroke-width="4"/><text x="155" y="122" font-size="28" fill="${G}">✦</text><polygon points="36,200 48,176 60,200 48,222" fill="#8fd3f4" opacity=".85"/>`,
+`<rect x="58" y="196" width="84" height="36" rx="4" fill="#5b4a7a" stroke="${G}"/><path d="M100 196v36" stroke="${G}"/><text x="140" y="70" font-size="40" fill="${G}">☾</text>`,
+`<text x="66" y="92" font-size="22" fill="#f2a0b8">❀</text><text x="88" y="84" font-size="22" fill="#fff3c4">❀</text><text x="110" y="92" font-size="22" fill="#f2a0b8">❀</text><text x="30" y="230" font-size="24" fill="#f2a0b8">❀</text><text x="150" y="235" font-size="24" fill="#d8b4f0">❀</text>`,
+`<polygon points="76,90 80,64 92,80 100,60 108,80 120,64 124,90" fill="${G}"/><path d="M142 190h30v34q-15 14-30 0z" fill="#8a2a3a" stroke="${G}"/>`,
+`<polygon points="84,86 100,38 116,86" fill="#c8b6e2" stroke="${G}"/><text x="138" y="222" font-size="40" fill="${G}">⚷</text>`,
+`<text x="30" y="60" font-size="30" fill="#e88aa4">♥</text><text x="150" y="110" font-size="22" fill="#e88aa4">♥</text><text x="140" y="40" font-size="18" fill="#f4c6d2">♥</text><text x="40" y="130" font-size="16" fill="${G}">✦</text>`,
+`<rect x="44" y="224" width="112" height="10" rx="4" fill="#5b4a7a"/><circle cx="64" cy="242" r="12" fill="none" stroke="${G}" stroke-width="3"/><circle cx="136" cy="242" r="12" fill="none" stroke="${G}" stroke-width="3"/><text x="86" y="62" font-size="26" fill="${G}">✦</text>`,
+`<text x="80" y="64" font-size="34" fill="${G}">∞</text><text x="48" y="214" font-size="22" fill="#f2a0b8">❀</text><text x="130" y="214" font-size="22" fill="#fff3c4">❀</text><text x="88" y="244" font-size="22" fill="#f2a0b8">❀</text>`,
+`<path d="M150 170v-18" stroke="${G}" stroke-width="2"/><circle cx="150" cy="188" r="26" fill="#ffd46b" opacity=".25"/><rect x="140" y="172" width="20" height="28" rx="6" fill="#ffd46b"/><path d="M66 100Q100 40 134 100L134 90Q100 30 66 90z" fill="#5a5870"/>`,
+`<circle cx="100" cy="150" r="86" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="7 5"/><path d="M100 64v172M14 150h172M39 89l122 122M161 89L39 211" stroke="${G}" opacity=".5"/>`,
+`<path d="M44 30h112M100 30v34" stroke="${G}" stroke-width="3"/><path d="M44 30l-14 32h28zM156 30l-14 32h28z" fill="${G}" opacity=".85"/>`,
+`<path d="M100 0v40" stroke="${G}" stroke-width="3"/><text x="18" y="60" font-size="26" fill="#8fcf9f">❦</text><text x="156" y="60" font-size="26" fill="#8fcf9f">❦</text>`,
+`<text x="138" y="222" font-size="34" fill="#c0504d">✿</text><circle cx="152" cy="58" r="22" fill="#eee" opacity=".85"/><circle cx="40" cy="70" r="2" fill="#fff"/>`,
+`<path d="M36 206h28l-4 28H40zM136 184h28l-4 28h-20z" fill="#8fd3f4" stroke="${G}"/><path d="M62 206Q100 160 138 184" stroke="#8fd3f4" stroke-width="3" fill="none" stroke-dasharray="4 3"/>`,
+`<path d="M74 90Q58 54 76 40M126 90Q142 54 124 40" stroke="#c0504d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 245h120" stroke="#888" stroke-width="4" stroke-dasharray="8 4"/>`,
+`<rect x="138" y="150" width="34" height="96" fill="#6a5a8a" stroke="${G}"/><path d="M60 14l-16 40h18l-14 40" stroke="#ffd46b" stroke-width="4" fill="none"/>`,
+`<text x="62" y="62" font-size="64" fill="${G}">✦</text><ellipse cx="100" cy="248" rx="86" ry="10" fill="#8fd3f4" opacity=".55"/>`,
+`<text x="66" y="66" font-size="70" fill="#f4eccd">☾</text><rect x="18" y="170" width="22" height="70" fill="#4a3f7a"/><rect x="160" y="150" width="22" height="90" fill="#4a3f7a"/>`,
+`<circle cx="40" cy="215" r="17" fill="#f2b632"/><circle cx="40" cy="215" r="7" fill="#6b4423"/><circle cx="160" cy="225" r="15" fill="#f2b632"/><circle cx="160" cy="225" r="6" fill="#6b4423"/><circle cx="158" cy="46" r="22" fill="#ffd46b"/><path d="M158 8v14M158 70v14M120 46h14M182 46h14" stroke="#ffd46b" stroke-width="3"/>`,
+`<path d="M130 196l42-28v44z" fill="${G}"/><text x="30" y="80" font-size="22" fill="${G}">♪</text><text x="160" y="90" font-size="22" fill="${G}">♫</text>`,
+`<ellipse cx="100" cy="150" rx="88" ry="112" fill="none" stroke="#8fcf9f" stroke-width="6"/><text x="14" y="30" font-size="20" fill="${G}">✦</text><text x="170" y="30" font-size="20" fill="${G}">✦</text><text x="14" y="258" font-size="20" fill="${G}">✦</text><text x="170" y="258" font-size="20" fill="${G}">✦</text>`,
+`<circle cx="100" cy="120" r="62" fill="none" stroke="${G}" stroke-width="3"/><path d="M30 150Q10 100 36 70M170 150Q190 100 164 70" stroke="#cfd8ff" stroke-width="6" fill="none" opacity=".8"/><text x="20" y="40" font-size="20" fill="${G}">✦</text><text x="165" y="40" font-size="26" fill="${G}">✦</text><text x="90" y="30" font-size="16" fill="#fff">✦</text>`];
+function kitty(f,p,i,u){const id='fur'+i+u, dark=['#25213a','#17141f','#3a2a3f'].includes(f), q=p.slice(1)||f;let fur='';for(let k=0;k<38;k++){let a=k*2.39996,x=100+Math.cos(a)*(24+k%12),y=121+Math.sin(a)*(22+k%9);fur+=`<path d="M${x} ${y}q-2 4 -5 6" stroke="${dark?'#aaa0bc':'#fff9e9'}" opacity=".19" fill="none" stroke-width=".8"/>`;}return `<defs><radialGradient id="${id}"><stop stop-color="${f}"/><stop offset=".65" stop-color="${f}"/><stop offset="1" stop-color="${dark?'#100f20':'#8d706c'}"/></radialGradient><radialGradient id="eye${id}"><stop stop-color="#f9e6a4"/><stop offset=".7" stop-color="${i%3===0?'#a4c9a1':i%3===1?'#d5a34f':'#85b8ce'}"/><stop offset="1" stop-color="#37434b"/></radialGradient></defs><g stroke-linejoin="round"><path d="M130 228 C185 242 189 198 170 184 C163 177 154 183 160 193 C177 216 150 221 139 211" fill="url(#${id})" stroke="${f}" stroke-width="2"/><path d="M76 151 Q53 179 58 214 L54 220 63 221 59 229 72 230 Q70 247 91 245 L111 245 Q134 249 135 230 L145 226 140 219 Q150 178 123 151Z" fill="url(#${id})"/><path d="M85 158 Q65 190 83 225 Q100 236 117 225 Q132 190 115 158" fill="${dark?'#716780':'#fff6e5'}" opacity=".28"/><path d="M77 194 Q72 217 78 235 M123 194 Q128 217 122 235" stroke="${dark?'#151320':'#8d706c'}" opacity=".5" fill="none" stroke-width="1.5"/><path d="M61 111 Q53 83 60 57 Q78 59 89 83 Q100 79 111 83 Q127 59 140 57 Q148 83 139 111 Q151 132 140 144 L145 147 135 150 138 155 124 156 Q100 174 76 156 L63 155 67 150 55 146 62 141 Q49 129 61 111Z" fill="url(#${id})"/><path d="M64 67 Q61 86 68 98 L83 86Z M136 67 Q139 86 132 98 L117 86Z" fill="#d6a0a9" opacity=".8"/>${p[0]==='m'?`<path d="M64 68L84 87 66 104Z M136 68L116 87 134 104Z" fill="${q}"/><ellipse cx="100" cy="139" rx="23" ry="18" fill="${q}" opacity=".7"/>`:''}${p[0]==='s'||i===0||i===19?`<path d="M84 86l8 15 8-12 8 12 8-15 M59 111l15 6 M58 124l15 3 M141 111l-15 6 M142 124l-15 3" stroke="${p?q:'#a85b35'}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>`:''}${fur}<path d="M69 119 Q79 103 92 119 Q81 134 69 119 M108 119 Q121 103 131 119 Q119 134 108 119" fill="#292332" stroke="#292332" stroke-width="3"/><g class="eye"><ellipse cx="81" cy="119" rx="9" ry="11" fill="url(#eye${id})"/><ellipse cx="119" cy="119" rx="9" ry="11" fill="url(#eye${id})"/><ellipse cx="81" cy="119" rx="4" ry="9" fill="#171522"/><ellipse cx="119" cy="119" rx="4" ry="9" fill="#171522"/><circle cx="78" cy="115" r="3" fill="white"/><circle cx="116" cy="115" r="3" fill="white"/></g><ellipse cx="92" cy="138" rx="12" ry="8" fill="#fff2df" opacity=".24"/><ellipse cx="108" cy="138" rx="12" ry="8" fill="#fff2df" opacity=".24"/><path d="M94 133 Q100 130 106 133 Q104 138 100 139 Q96 138 94 133" fill="#b87b8a"/><path d="M100 139v4q-6 6-11 0 M100 143q6 6 11 0" fill="none" stroke="${dark?'#b7a2ae':'#78585b'}" stroke-width="1.2"/><path d="M83 138Q64 131 46 134 M83 143Q62 142 45 149 M117 138Q136 131 154 134 M117 143Q138 142 155 149" stroke="#f9e9d7" opacity=".75" stroke-width=".8" fill="none"/><path d="M92 241v-5 M85 241v-5 M108 241v-5 M115 241v-5" stroke="#78636c" opacity=".6" stroke-width="1"/></g>`;}
+
+function art(i,u=""){const c=C[i],H=i==22?275:(i*16+200)%360,f=c[2],p=c[3];let s="";
+ for(let k=0;k<14;k++){s+=`<circle cx="${(i*37+k*53)%190+5}" cy="${(i*23+k*41)%250+5}" r="${k%3?1:1.8}" fill="#fff" opacity="${.4+k%3*.2}"/>`}
+ let pat="";if(p[0]=="m"){const q=p.slice(1);pat=`<ellipse cx="100" cy="128" rx="17" ry="20" fill="${q}" opacity=".7"/><polygon points="66,95 72,60 92,84" fill="${q}"/><polygon points="134,95 128,60 108,84" fill="${q}"/>`}
+ if(p[0]=="s"){const q=p.slice(1);pat=`<circle cx="80" cy="104" r="13" fill="${q}"/><circle cx="124" cy="212" r="18" fill="${q}"/><circle cx="120" cy="104" r="9" fill="#2a2a35"/><circle cx="74" cy="214" r="12" fill="#2a2a35"/>`}
+ const cat=kitty(f,p,i,u);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 290" class="tc"><defs><radialGradient id="g${i}${u}" cx=".5" cy=".4" r=".85"><stop offset="0" stop-color="hsl(${H},45%,38%)"/><stop offset="1" stop-color="hsl(${H},55%,12%)"/></radialGradient></defs><rect width="200" height="290" fill="url(#g${i}${u})"/>${s}<g transform="${i==12?"rotate(180 100 130)":""}">${cat}</g>${A[i]}<rect x="0" y="262" width="200" height="28" fill="#12142b"/><text x="100" y="281" text-anchor="middle" font-size="14" fill="${G}" font-family="Noto Serif TC,serif">${RM[i]}・${c[0]}</text><rect x="4" y="4" width="192" height="282" rx="8" fill="none" stroke="${G}" stroke-width="2.5"/><rect x="9" y="9" width="182" height="272" rx="5" fill="none" stroke="${G}" stroke-width=".7" opacity=".7"/></svg>`}
+// 隨機
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hs=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
+const DM=[["💗 愛情",["感情上先照顧好自己，別急著回應不確定的訊號。","平穩溫柔的一天，一句關心就能拉近距離。","心動的訊號悄悄靠近，主動說出心意會有好回應。"]],["📚 學業",["專注力容易飄走，把任務切成小塊逐一完成。","按部就班複習，穩穩累積就是進步。","理解力靈光乍現，適合挑戰難題或新主題。"]],["💼 工作",["避免一次接太多事，先處理最重要的一件。","進度平穩，整理待辦清單能讓你更從容。","表現容易被看見，大方提出你的想法。"]],["🪙 財富",["今天不宜衝動消費，先放進購物車隔夜再決定。","收支平衡，小額記帳會讓你更安心。","有小驚喜或意外之財的機會，仍要量力而為。"]],["🤝 人際",["話到嘴邊先停一秒，溫柔表達能避免誤會。","與熟悉的人相處自在，簡單問候即可。","人緣加分，適合主動聯絡久未見面的朋友。"]]];
+const star=n=>"★".repeat(n)+"☆".repeat(5-n);
+function fort(i,r,d){const g=rng(hs(d+i)),ss=DM.map(()=>(r?2:3)+Math.floor(g()*3)),o=Math.round(ss.reduce((a,b)=>a+b)/5);return{ss,o,n:1+Math.floor(g()*99)}}
+// 場景
+const $$=s=>[...document.querySelectorAll(s)];
+function go(p){if(p=="res"&&!(T&&T.d==dk()))return startDraw();$$(".pg").forEach(e=>e.classList.toggle("on",e.id==p));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p==p));if(p=="res")showRes(T.i,T.r,T.d);if(p=="col")renCol();if(p=="jr")renJ();if(p=="home")renHome();scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+const GR=["喵～今天的星星特別亮，要不要來看看？","小爪子輕輕一點，宇宙就會回應你。","今天的你，也值得被好好對待。","水晶球說：好事正在路上。","咕嚕咕嚕……我替你守著今天的運氣。","慢慢來，貓咪從不趕路。"],LN=["喵？","（尾巴輕輕搖了搖）","今天也要好好吃飯喔。","水晶球好像亮了一下……","呼嚕呼嚕～","我只是在發呆，才沒有在偷看你。","月亮說你今天很不錯。"];
+const HOL={"01-01":["🎆","新年快樂！黑貓戴上了小禮帽"],"02-14":["💝","情人節限定：黑貓叼著一朵小玫瑰"],"10-31":["🎃","萬聖節限定：黑貓披上了南瓜披風"],"12-24":["🎄","平安夜：黑貓繫上了紅圍巾"],"12-25":["🎄","聖誕快樂！黑貓戴上了聖誕帽"],"12-31":["✨","跨年夜：黑貓等著和你倒數"]};
+const MO=[["🌑","新月","適合許願與重新開始。"],["🌒","眉月","種下小小心願，讓它慢慢發芽。"],["🌓","上弦月","行動力增強，勇敢跨出下一步。"],["🌔","盈凸月","微調細節，離目標只差一點耐心。"],["🌕","滿月","情緒飽滿，適合感謝與收穫。"],["🌖","虧凸月","分享所學，也練習放下多餘的事。"],["🌗","下弦月","整理與釋放，為自己騰出空間。"],["🌘","殘月","好好休息，迎接下一輪新生。"]];
+function renHome(){const n=new Date(),w="日一二三四五六"[n.getDay()],m=MO[Math.floor(((Date.now()/864e5-10957.76)%29.53059+29.53059)%29.53059/29.53059*8+.5)%8],h=HOL[pd(n.getMonth()+1)+"-"+pd(n.getDate())];
+ $("#dt").textContent=`${n.getFullYear()} 年 ${n.getMonth()+1} 月 ${n.getDate()} 日　星期${w}`;$("#gr").textContent=GR[Math.floor(Math.random()*GR.length)];
+ $("#mn").innerHTML=`<b class="sg">${m[0]} 今日月相：${m[1]}</b><br>${m[2]}`;$("#hol").textContent=h?h[0]+" "+h[1]:"";
+ $("#go").textContent=T&&T.d==dk()?"查看今日結果":"開啟今日占卜"}
+const h=new Date().getHours();if(h>=22||h<5){document.body.classList.add("night");setTimeout(()=>{$("#bub").textContent="🌌 深夜了，午夜星空為你亮起……"},300)}
+const sky=$("#sky");for(let k=0;k<60;k++){const e=document.createElement("div");e.className="st";e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s`;sky.append(e)}
+for(let k=0;k<14;k++){const e=document.createElement("div");e.className="du";e.style.cssText=`left:${Math.random()*100}%;top:${100+Math.random()*20}%;animation-delay:${-Math.random()*14}s;animation-duration:${10+Math.random()*10}s`;sky.append(e)}
+// 聲音
+const ac=()=>window._a||(window._a=new(window.AudioContext||window.webkitAudioContext)());
+function meow(){if(!snd)return;try{const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type="triangle";o.frequency.setValueAtTime(500,t);o.frequency.linearRampToValueAtTime(900,t+.15);o.frequency.linearRampToValueAtTime(450,t+.5);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.15,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(g).connect(a.destination);o.start();o.stop(t+.6)}catch(e){}}
+let bgm;const NT=[261.6,293.7,329.6,392,440,392,329.6,293.7];let ni=0;
+$("#snd").onclick=()=>{snd=!snd;$("#snd").textContent=snd?"🔊":"🔇";clearInterval(bgm);if(snd){try{ac().resume()}catch(e){}meow();bgm=setInterval(()=>{try{const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.frequency.value=NT[ni++%8]/2;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.05,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(a.destination);o.start();o.stop(t+2)}catch(e){}},1800)}};
+$("#bc").onclick=()=>{const b=$("#bc");b.classList.remove("blink","wag");void b.offsetWidth;b.classList.add(Math.random()<.5?"blink":"wag","blink");$("#bub").textContent=LN[Math.floor(Math.random()*LN.length)];meow()};
+$("#go").onclick=()=>go("res");
+// 抽牌
+function startDraw(){$$(".pg").forEach(e=>e.classList.toggle("on",e.id=="draw"));$$("nav button").forEach(b=>b.classList.remove("on"));scrollTo(0,0);
+ const d=$("#deck");d.innerHTML="";for(let k=0;k<5;k++){const c=document.createElement("div");c.className="bk";c.style.transform=`rotate(${(Math.random()-.5)*10}deg) translateY(${Math.random()*14}px)`;c.innerHTML=`<div class="in"><div class="f b">✦</div></div>`;c.onclick=()=>pick();d.append(c)}
+ d.classList.add("shuf");d.style.pointerEvents="none";setTimeout(()=>{d.classList.remove("shuf");d.style.pointerEvents=""},2200)}
+let busy=false;
+function pick(){if(busy)return;busy=true;const i=Math.floor(Math.random()*N),r=Math.random()<.3,o=$("#ov");
+ o.innerHTML=`<div class="bk"><div class="in"><div class="f b" style="font-size:60px">✦</div><div class="f fr">${art(i,"o")}</div></div></div>`;o.classList.add("on");
+ setTimeout(()=>{o.firstChild.classList.add("flip");meow();for(let k=0;k<30;k++){const s=document.createElement("span"),a=Math.random()*6.28,l=90+Math.random()*180;s.className="sp";s.style.cssText=`--x:${Math.cos(a)*l}px;--y:${Math.sin(a)*l}px`;o.append(s)}},300);
+ setTimeout(()=>{const d=dk();T={d,i,r};W("ct_t",T);COL[i]=COL[i]||d;W("ct_c",COL);J[d]={...J[d],i,r};W("ct_j",J);o.classList.remove("on");busy=false;go("res")},2600)}
+// 結果
+function showRes(i,r,d){const c=C[i],f=fort(i,r,d),n=document.createElement("div"),jd=J[d]||{};
+ $("#res").innerHTML=`<div style="width:210px;margin:6px auto 12px;${r?"":""}"><div style="${r?"transform:rotate(180deg)":""}">${art(i,"r")}</div></div><h2>${c[0]}・${r?"逆位":"正位"}</h2><div class="sub">今日守護貓咪：${c[1]}</div><div class="chips">${c[4].split("・").map(k=>`<span>${k}</span>`).join("")}</div>
+ <div class="box"><div class="row"><b>整體運勢</b><span class="sg">${star(f.o)}</span></div>${DM.map((m,k)=>`<div class="row"><b>${m[0]}</b><span style="text-align:right"><span class="sg">${star(f.ss[k])}</span><br>${m[1][f.ss[k]<=2?0:f.ss[k]==3?1:2]}</span></div>`).join("")}</div>
+ <div class="box"><div class="row"><b>🎨 幸運色</b><span>${c[7]}</span></div><div class="row"><b>🔢 幸運數字</b><span>${f.n}</span></div><div class="row"><b>🧿 幸運小物</b><span>${c[8]}</span></div><div class="row"><b>✅ 適合做的事</b><span>${c[9]}</span></div><div class="row"><b>⚠️ 需要留意</b><span>${c[10]}</span></div></div>
+ <div class="box"><b class="sg">🐾 貓咪的悄悄話</b><br>${r?c[6]:c[5]}${r?"<br><small style='color:#a99cc4'>逆位不是壞兆頭，只是提醒你換個溫柔的角度看事情。</small>":""}</div>
+ <button class="btn" id="sh">生成分享圖片</button><button class="btn o" onclick="go('col')">我的圖鑑</button><button class="btn o" onclick="go('jr')">寫日記</button>`;
+ $("#sh").onclick=()=>share(i,r,d,f)}
+function modal(h){const m=$("#md");m.innerHTML=`<div>${h}<br><button class="btn" id="mc">關閉</button></div>`;m.classList.add("on");$("#mc").onclick=()=>m.classList.remove("on")}
+// 分享圖
+function share(i,r,d,f){const c=C[i],cv=document.createElement("canvas");cv.width=1080;cv.height=1920;const x=cv.getContext("2d"),gr=x.createLinearGradient(0,0,0,1920);gr.addColorStop(0,"#2a2650");gr.addColorStop(1,"#0a0b1c");x.fillStyle=gr;x.fillRect(0,0,1080,1920);
+ for(let k=0;k<90;k++){x.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;x.beginPath();x.arc(Math.random()*1080,Math.random()*1920,Math.random()*2.5,0,7);x.fill()}
+ x.strokeStyle=G;x.lineWidth=4;x.strokeRect(30,30,1020,1860);x.lineWidth=1;x.strokeRect(46,46,988,1828);x.textAlign="center";x.fillStyle=G;x.font="bold 64px 'Noto Serif TC',serif";x.fillText("喵星占卜所 Cat Tarot",540,150);x.fillStyle="#a99cc4";x.font="32px 'Noto Serif TC',serif";x.fillText(d,540,205);
+ const im=new Image();im.onload=()=>{x.save();x.translate(540,640);if(r)x.rotate(Math.PI);x.shadowColor=G;x.shadowBlur=40;x.drawImage(im,-300,-435,600,870);x.restore();x.shadowBlur=0;
+  x.fillStyle=G;x.font="bold 70px 'Noto Serif TC',serif";x.fillText(`${c[0]}・${r?"逆位":"正位"}`,540,1160);x.fillStyle="#f6efe0";x.font="34px 'Noto Serif TC',serif";x.fillText(c[4],540,1220);x.fillStyle=G;x.font="54px serif";x.fillText(star(f.o),540,1300);
+  x.fillStyle="#f6efe0";x.font="34px 'Noto Serif TC',serif";x.fillText(`幸運色 ${c[7]}　幸運數字 ${f.n}　幸運小物 ${c[8]}`,540,1370);
+  x.fillStyle="#cfc6e6";x.font="36px 'Noto Serif TC',serif";const t=(r?c[6]:c[5]);for(let k=0;k*17<t.length&&k<5;k++)x.fillText(t.slice(k*17,k*17+17),540,1470+k*56);
+  x.fillStyle="#a99cc4";x.font="24px 'Noto Serif TC',serif";x.fillText("本網站僅供娛樂與自我探索，不代表對未來的確定預測。",540,1840);
+  const u=cv.toDataURL("image/png");modal(`<p class="sub">長按圖片可儲存，或點下方按鈕下載</p><img src="${u}" style="width:100%;border-radius:10px"><br><a class="btn" style="display:inline-block;text-decoration:none" download="cat-tarot-${d}.png" href="${u}">下載圖片</a>`)};
+ im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(art(i,"s").replace('class="tc"',""))}
+// 圖鑑
+function renCol(){const n=Object.keys(COL).length;$("#prog").textContent=`收藏進度 ${n}/${N}${n==N?"　🏆 成就：集滿星河！":""}`;
+ let h="";for(let i=0;i<N;i++)h+=`<div class="${COL[i]?"":"lk"}" data-i="${i}">${art(i,"c")}</div>`;
+ if(n==N)h+=`<div style="grid-column:1/4" data-i="22">${art(22,"c")}<p class="sg">限定：銀河守護貓</p></div>`;
+ $("#cg").innerHTML=h;$$("#cg>div").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(i<N&&!COL[i])return;const c=C[i];modal(i==22?`<div style="width:240px;margin:auto">${art(22,"m")}</div><h2>銀河守護貓</h2><p>恭喜集齊 22 張貓咪塔羅牌，銀河守護貓將永遠陪伴你。🏆</p>`:`<div style="width:230px;margin:auto">${art(i,"m")}</div><h2>${c[0]}</h2><p class="sub">${c[1]}<br>首次遇見：${COL[i]}</p><div class="chips">${c[4].split("・").map(k=>`<span>${k}</span>`).join("")}</div><div class="box"><b class="sg">正位</b>　${c[5]}<br><b class="sg">逆位</b>　${c[6]}</div>`)})}
+// 日記
+const MD=["😻","😸","😺","😿","🙀"],ML=["幸福","開心","平靜","低落","驚嚇"];let sel=null;
+function streak(){let s=0,d=new Date();if(!J[dk(d)]?.i&&J[dk(d)]?.i!==0)d.setDate(d.getDate()-1);while(J[dk(d)]&&J[dk(d)].i!=null){s++;d.setDate(d.getDate()-1)}return s}
+function renJ(){const y=ym.getFullYear(),m=ym.getMonth(),f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate();$("#ml").textContent=`${y} 年 ${m+1} 月`;$("#stk").textContent=`🔥 連續占卜 ${streak()} 天・累計 ${Object.values(J).filter(v=>v.i!=null).length} 天`;
+ let h="日一二三四五六".split("").map(w=>`<div class="h">${w}</div>`).join("")+"<div class='h'></div>".repeat(f);
+ for(let k=1;k<=L;k++){const d=y+"-"+pd(m+1)+"-"+pd(k),e=J[d];h+=`<div data-d="${d}" class="${d==dk()?"tdy ":""}${d==sel?"sel":""}"><small>${k}</small>${e?(e.mood!=null?MD[e.mood]:"✦"):""}</div>`}
+ $("#cal").innerHTML=h;$$("#cal [data-d]").forEach(e=>e.onclick=()=>{sel=e.dataset.d;renJ()});
+ const e=J[sel];$("#dp").innerHTML=!sel?`<p class="sub">點選日期查看紀錄</p>`:!e||e.i==null?`<p class="sub">${sel} 沒有占卜紀錄</p>`:`<div class="box"><b class="sg">${sel}・${C[e.i][0]}（${e.r?"逆位":"正位"}）</b><br>${C[e.i][1]}<br><br>今日心情：<div class="mood">${MD.map((s,k)=>`<button title="${ML[k]}" class="${e.mood===k?"on":""}" data-k="${k}">${s}</button>`).join("")}</div><textarea id="nt" placeholder="寫下今天的心情與感想……">${e.note||""}</textarea><br><button class="btn" id="sv">儲存日記</button></div>`;
+ $$(".mood button").forEach(b=>b.onclick=()=>{J[sel].mood=+b.dataset.k;W("ct_j",J);renJ()});if($("#sv"))$("#sv").onclick=()=>{J[sel].note=$("#nt").value;W("ct_j",J);$("#sv").textContent="已儲存 ✦"}}
+$("#pm").onclick=()=>{ym=new Date(ym.getFullYear(),ym.getMonth()-1,1);renJ()};$("#nm").onclick=()=>{ym=new Date(ym.getFullYear(),ym.getMonth()+1,1);renJ()};
+$("#homecat").innerHTML=kitty("#25213a","",1,"home").replace("<path d=\"M130 228", "<path id=\"tail\" d=\"M130 228");sel=dk();renHome();let cd=dk();setInterval(()=>{if(dk()!=cd){cd=dk();renHome()}},30000);
+</script></body></html>
